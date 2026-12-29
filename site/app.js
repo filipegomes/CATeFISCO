@@ -6,6 +6,7 @@ const NIVEIS = ['Baixa', 'Média', 'Alta'];
 const EXEMPLOS = ['cadeira de escritório', 'papel a4', 'dipirona', 'notebook', 'manutenção de elevador', 'locação de veículo'];
 const LIMITE_ITENS = 100;
 const num = (n) => n.toLocaleString('pt-BR');
+let carregando = true;   // as características dos objetos chegam depois da primeira tela
 let busca, codigos, inativos, aguardando, itensEfisco;
 const escolhidos = new Map(); // objeto -> item e-Fisco escolhido para a cópia
 const CONSULTA_ITEM = 'https://efisco.sefaz.pe.gov.br/sfi_fin_gbp/PRConsultarCatalogoMaterial';
@@ -208,9 +209,10 @@ async function pesquisar(gravar = true) {
   try {
     const { msg, saida, item } = await resolver(q, tipo === 'E' ? '' : tipo);
     if (minha !== vez) return;
-    $('estado').textContent = msg;
+    const cedo = carregando && !saida.length && !item;   // ainda não dá para dizer que nada foi encontrado
+    $('estado').textContent = cedo ? 'Buscando…' : msg;
     $('lista').replaceChildren(...saida.map(([d, alvo]) => cartao(d, item ? item.desc : q, alvo)));
-    if (!saida.length && !item && !msg.includes('não confere')) $('estado').append(' ', avisarFalta(q));
+    if (!cedo && !saida.length && !item && !msg.includes('não confere')) $('estado').append(' ', avisarFalta(q));
     $('diretos').replaceChildren(...(item ? [el('div', { class: 'objeto itens' }, el('ul', {}, linhaItem(item)), avisoItens())] : []));
     if (!item) itensProntos.then(() => { if (minha === vez) $('diretos').replaceChildren(...painelDireto(q, tipo)); });
   } catch { if (minha === vez) $('estado').textContent = 'Não foi possível carregar os dados desta busca. Verifique a conexão e tente de novo.'; }
@@ -241,8 +243,10 @@ async function iniciar() {
     if (pedida >= 0) { $('unidade').value = pedida; liberarItens(); pesquisar(false); }
   }).catch(() => { /* sem os itens, a busca por classe continua funcionando */ }).finally(() => liberarItens());
   await pesquisar(false);
-  try { busca.adicionarTermos(await baixar('termos.json')); if ($('q').value.trim() && !document.querySelector('details[open]')) await pesquisar(false); }
+  try { busca.adicionarTermos(await baixar('termos.json')); }
   catch { /* sem as características, a busca por nome continua funcionando */ }
+  carregando = false;
+  if ($('q').value.trim() && !document.querySelector('details[open]')) await pesquisar(false);
 }
 iniciarContato();
 iniciar();
