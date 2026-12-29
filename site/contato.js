@@ -29,11 +29,16 @@ export function iniciarContato(chave = CHAVE) {
     if (!mensagem) { situacao.textContent = 'Escreva a mensagem antes de enviar.'; $('contato-mensagem').focus(); return; }
     if (!chave) { window.open(linkIssue(assunto, mensagem), '_blank', 'noopener'); janela.close(); return; }
     $('contato-enviar').disabled = true; situacao.textContent = 'Enviando…';
+    const dados = new FormData();   // dispensa a consulta prévia (CORS) que o navegador faz ao enviar JSON
+    for (const [k, v] of Object.entries(corpoEmail(chave, assunto, mensagem, $('contato-email').value.trim()))) dados.append(k, v);
     try {
-      const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(corpoEmail(chave, assunto, mensagem, $('contato-email').value.trim())) });
+      const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: dados });
       if (!r.ok || !(await r.json()).success) throw new Error(r.status);
       form.reset(); situacao.textContent = 'Mensagem enviada. Obrigado!';
-    } catch { situacao.textContent = 'Não foi possível enviar. O texto continua aqui; tente de novo em instantes.'; }
+    } catch {   // sem rede, ou barrado pela proteção contra robôs do Web3Forms
+      const link = Object.assign(document.createElement('a'), { href: linkIssue(assunto, mensagem), target: '_blank', rel: 'noopener', textContent: 'envie pelo GitHub' });
+      situacao.replaceChildren('Não foi possível enviar. O texto continua aqui: tente de novo ou ', link, ' (o texto fica público).');
+    }
     $('contato-enviar').disabled = false;
   });
 }
