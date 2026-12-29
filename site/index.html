@@ -53,9 +53,14 @@
         <button type="button" id="unidade-limpar" aria-label="Voltar a qualquer unidade" hidden>×</button>
         <div id="unidade-painel" hidden><p id="unidade-dica" role="status"></p><ul id="unidades" role="listbox" aria-label="Órgãos e unidades"></ul></div>
       </div></div>
-    <p class="oficiais">Consultar direto no sistema oficial:
-      <a href="https://catalogo.compras.gov.br/cnbs-web/busca" target="_blank" rel="noopener">CATMAT e CATSER</a>
-      <a href="https://efisco.sefaz.pe.gov.br/sfi_fin_gbp/PRConsultarCatalogoMaterial" target="_blank" rel="noopener">e-Fisco</a></p>
+    <svg width="0" height="0" class="oculto" aria-hidden="true"><symbol id="pata" viewBox="0 0 24 24"><ellipse cx="4.6" cy="11" rx="2.1" ry="2.9" transform="rotate(-24 4.6 11)"/><ellipse cx="9.2" cy="6.4" rx="2.2" ry="3.1" transform="rotate(-8 9.2 6.4)"/><ellipse cx="14.8" cy="6.4" rx="2.2" ry="3.1" transform="rotate(8 14.8 6.4)"/><ellipse cx="19.4" cy="11" rx="2.1" ry="2.9" transform="rotate(24 19.4 11)"/><path d="M12 11.6c-3.2 0-6.3 3.6-6.3 6.2 0 1.9 1.4 2.8 3 2.8 1.3 0 2.1-.6 3.3-.6s2 .6 3.3.6c1.6 0 3-.9 3-2.8 0-2.6-3.1-6.2-6.3-6.2z"/></symbol></svg>
+    <p class="consultar" id="consultar">Consultar em outros sites</p>
+    <ul class="pastas" aria-labelledby="consultar">
+      <li><a class="pasta laranja" href="https://licitaaidigital.com.br/catmat/" target="_blank" rel="noopener"><span class="etiqueta"><strong>CATMAT</strong> <small>LicitaAI (privado)</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#pata"/></svg></a></li>
+      <li><a class="pasta verde" href="https://licitaaidigital.com.br/catser/" target="_blank" rel="noopener"><span class="etiqueta"><strong>CATSER</strong> <small>LicitaAI (privado)</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#pata"/></svg></a></li>
+      <li><a class="pasta roxa" href="https://efisco.sefaz.pe.gov.br/sfi_fin_gbp/PRConsultarCatalogoMaterial" target="_blank" rel="noopener"><span class="etiqueta"><strong>e-Fisco</strong> <small>SEFAZ-PE (oficial)</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#pata"/></svg></a></li>
+      <li><a class="pasta azul" href="https://catalogo.compras.gov.br/cnbs-web/busca" target="_blank" rel="noopener"><span class="etiqueta"><strong>Compras.gov.br</strong> <small>Federal (oficial)</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#pata"/></svg></a></li>
+    </ul>
   </div>
 </header>
 <main class="largura">
@@ -96,9 +101,9 @@
   <div class="faltou">
   <img src="img/gato-cafe.webp" width="410" height="440" loading="lazy" alt="">
   <div><h2>Faltou algo?</h2>
-  <p>Avise se um item não aparece, se um código está errado ou se a sua equipe usa outro nome para o objeto. </p><p class="botoes-faltou"><button type="button" class="mais" data-contato="">Enviar sugestão ou correção</button> <button type="button" class="mais" data-contato="Outro nome para um objeto">Sugerir outro nome</button></p></div>
+  <p>Avise se um item não aparece, se um código está errado ou se a sua equipe usa outro nome para o objeto. </p><p class="botoes-faltou"><button type="button" class="mais" data-contato="">Enviar sugestão ou correção</button> <button type="button" class="mais" data-contato="Outro nome para um objeto">Sugerir outro nome de item</button></p></div>
   </div>
-  <p class="autoria">Criado por <a href="https://github.com/filipegomes" target="_blank" rel="author noopener">Filipe Gomes</a>. <a href="https://github.com/filipegomes/CATeFISCO" target="_blank" rel="noopener">Código aberto</a> sob a licença Apache 2.0: use e adapte à vontade, mantendo o crédito ao autor.</p>
+  <p class="autoria">Criado por <a href="https://github.com/filipegomes" target="_blank" rel="author noopener">Filipe Gomes</a> (<a href="https://www.linkedin.com/in/filipeavgomes/" target="_blank" rel="me noopener">LinkedIn</a>). <a href="https://github.com/filipegomes/CATeFISCO" target="_blank" rel="noopener">Código aberto</a> sob a licença Apache 2.0: use e adapte à vontade, mantendo o crédito ao autor.</p>
 </footer>
 <dialog id="contato" aria-labelledby="contato-titulo">
   <form id="form-contato" novalidate>

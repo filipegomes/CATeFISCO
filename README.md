@@ -8,7 +8,7 @@ Busca gratuita que mostra, para um mesmo objeto, o código federal (CATMAT ou CA
 
 O nome junta CAT, de CATMAT e CATSER, com e-Fisco. O gato é consequência.
 
-Criado por [Filipe Gomes](https://github.com/filipegomes).
+Criado por [Filipe Gomes](https://github.com/filipegomes) ([LinkedIn](https://www.linkedin.com/in/filipeavgomes/)).
 
 O site é estático: não tem servidor, banco de dados, chave de API nem cadastro. As buscas rodam no navegador e as similaridades são calculadas antes da publicação.
 
