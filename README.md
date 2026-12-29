@@ -1,8 +1,12 @@
-# CATMAT/CATSER com e-Fisco PE
+# CATeFISCO
+
+![Gato de óculos e crachá trabalhando em uma repartição, com pastas de CATMAT, CATSER e eFISCO na mesa](site/img/banner.jpg)
 
 Busca gratuita que mostra, para um mesmo objeto, o código federal (CATMAT ou CATSER), a classe e-Fisco de Pernambuco mais compatível e os itens e-Fisco parecidos.
 
-**Site: <https://filipegomes.github.io/CatMat-eFisco/>**
+**Site: <https://filipegomes.github.io/CATeFISCO/>**
+
+O nome junta CAT, de CATMAT e CATSER, com e-Fisco. O gato é consequência.
 
 Criado por [Filipe Gomes](https://github.com/filipegomes).
 
@@ -59,6 +63,10 @@ Um item só é ligado a um objeto federal quando o objeto principal ("cadeira") 
 
 Avaliação manual da primeira sugestão, em 29/12/2026, com todos os itens: 53 de 60 materiais e 26 de 30 serviços corretos. Dois dos erros eram de sais e ácidos e levaram à regra acima; a amostra não foi refeita depois dela.
 
+## Imagens
+
+Os originais ficam em `arte/`. O site usa versões reduzidas, em `site/img/`.
+
 ## Testes
 
 ```sh
@@ -75,7 +83,7 @@ node --test testes/busca.test.mjs
 
 ## Sugestões e correções
 
-Use o botão "Enviar sugestão ou correção" no site ou [abra uma issue](https://github.com/filipegomes/CatMat-eFisco/issues/new). São úteis: itens que não aparecem, ligações erradas e nomes usados no dia a dia que a busca não reconhece.
+Use o botão "Enviar sugestão ou correção" no site ou [abra uma issue](https://github.com/filipegomes/CATeFISCO/issues/new). São úteis: itens que não aparecem, ligações erradas e nomes usados no dia a dia que a busca não reconhece.
 
 Sem configuração, o formulário do site abre uma issue preenchida, o que exige conta no GitHub. Para receber por e-mail, crie uma chave gratuita em <https://web3forms.com> e coloque-a em `CHAVE`, no arquivo `site/contato.js`.
 

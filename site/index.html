@@ -3,17 +3,38 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CATMAT e CATSER com código e-Fisco PE</title>
+<title>CATeFISCO: busca de CATMAT, CATSER e e-Fisco PE</title>
 <meta name="description" content="Pesquise um objeto e veja, juntos, o código CATMAT ou CATSER, a classe e os itens e-Fisco de Pernambuco mais compatíveis. Gratuito e sem cadastro.">
 <meta name="author" content="Filipe Gomes">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23124e78'/%3E%3Cpath d='M8 11h7M8 16h7M8 21h7M19 16h5m-2-3 3 3-3 3' stroke='white' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#e3f1f6">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/favicon-192.png">
+<link rel="apple-touch-icon" href="img/icone-180.png">
+<link rel="canonical" href="https://filipegomes.github.io/CATeFISCO/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="CATeFISCO">
+<meta property="og:title" content="CATeFISCO: um objeto, os dois códigos">
+<meta property="og:description" content="Busca gratuita que une CATMAT, CATSER e os códigos e-Fisco de Pernambuco.">
+<meta property="og:url" content="https://filipegomes.github.io/CATeFISCO/">
+<meta property="og:image" content="https://filipegomes.github.io/CATeFISCO/img/banner.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Gato de óculos e crachá trabalhando em uma repartição">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
 <header class="topo">
   <div class="largura">
-    <h1>Um objeto, os dois códigos</h1>
-    <p class="intro">Encontre o CATMAT ou CATSER e a classe e os itens e-Fisco de Pernambuco correspondentes em uma única busca.</p>
+    <div class="marca">
+      <div>
+        <h1><a href="./"><img src="img/nome.webp" width="640" height="110" alt="CATeFISCO"></a></h1>
+        <p class="lema">Um objeto, os dois códigos</p>
+        <p class="intro">Encontre o CATMAT ou CATSER e o e-Fisco de Pernambuco em uma única busca.</p>
+      </div>
+      <img class="gato" src="img/gato-frente.webp" width="386" height="440" alt="">
+    </div>
     <form id="form" role="search">
       <label for="q" class="oculto">Objeto ou código</label>
       <input id="q" name="q" type="search" autocomplete="off" autofocus enterkeyhint="search" placeholder="Ex.: cadeira giratória, papel a4, 429814-4">
@@ -42,6 +63,12 @@
       <div><dt><span class="nivel n1">Média</span></dt><dd>Há mais de uma classe plausível. Compare as alternativas.</dd></div>
       <div><dt><span class="nivel n0">Baixa</span></dt><dd>Vínculo só por semelhança de texto. Confirme antes de usar.</dd></div>
     </dl>
+    <div class="quem">
+      <img src="img/banner.jpg" width="1280" height="640" loading="lazy" alt="CATeFISCO, um gato cinza de óculos e crachá, trabalha no computador de uma repartição. Na mesa há pastas de CATMAT, CATSER e eFISCO.">
+      <div><h2>Quem é o CATeFISCO?</h2>
+      <p>O nome junta CAT, de CATMAT e CATSER, com e-Fisco. O gato é o servidor que procura os códigos para você.</p>
+      <p>O código federal vale na fase externa da licitação. O do e-Fisco é usado na fase interna e nos pagamentos do Estado.</p></div>
+    </div>
   </section>
   <ol id="lista"></ol>
 </main>
@@ -56,9 +83,12 @@
     <div><dt>Ligação entre eles</dt><dd>Calculada por este projeto, por regras e semelhança de texto. Não é informação oficial.</dd></div>
   </dl>
   <p>Projeto independente, sem vínculo com o Governo Federal ou o Governo de Pernambuco. Suas buscas não saem do navegador.</p>
-  <h2>Faltou algo?</h2>
-  <p>Avise se um item não aparece, se um código está errado ou se a sua equipe usa outro nome para o objeto. <button type="button" class="mais" data-contato="">Enviar sugestão ou correção</button></p>
-  <p class="autoria">Criado por <a href="https://github.com/filipegomes" target="_blank" rel="author noopener">Filipe Gomes</a>. <a href="https://github.com/filipegomes/CatMat-eFisco" target="_blank" rel="noopener">Código aberto</a> sob a licença Apache 2.0: use e adapte à vontade, mantendo o crédito ao autor.</p>
+  <div class="faltou">
+  <img src="img/gato-cafe.webp" width="410" height="440" loading="lazy" alt="">
+  <div><h2>Faltou algo?</h2>
+  <p>Avise se um item não aparece, se um código está errado ou se a sua equipe usa outro nome para o objeto. <button type="button" class="mais" data-contato="">Enviar sugestão ou correção</button></p></div>
+  </div>
+  <p class="autoria">Criado por <a href="https://github.com/filipegomes" target="_blank" rel="author noopener">Filipe Gomes</a>. <a href="https://github.com/filipegomes/CATeFISCO" target="_blank" rel="noopener">Código aberto</a> sob a licença Apache 2.0: use e adapte à vontade, mantendo o crédito ao autor.</p>
 </footer>
 <dialog id="contato" aria-labelledby="contato-titulo">
   <form id="form-contato" novalidate>

@@ -1,12 +1,12 @@
 cff-version: 1.2.0
 message: "Se usar este projeto, cite-o assim."
-title: "CATMAT/CATSER com e-Fisco PE"
+title: "CATeFISCO: busca de CATMAT, CATSER e e-Fisco PE"
 type: software
 authors:
   - given-names: Filipe
     family-names: Gomes
     alias: filipegomes
-repository-code: "https://github.com/filipegomes/CatMat-eFisco"
-url: "https://filipegomes.github.io/CatMat-eFisco/"
+repository-code: "https://github.com/filipegomes/CATeFISCO"
+url: "https://filipegomes.github.io/CATeFISCO/"
 license: Apache-2.0
 date-released: 2026-12-29

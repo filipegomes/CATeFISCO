@@ -3,10 +3,10 @@
 //  - com CHAVE: vai para o e-mail do autor pelo Web3Forms. A chave é gratuita, criada em https://web3forms.com,
 //    e pode ficar pública: ela só permite enviar mensagens para o e-mail cadastrado.
 const CHAVE = '';
-const REPOSITORIO = 'https://github.com/filipegomes/CatMat-eFisco';
+const REPOSITORIO = 'https://github.com/filipegomes/CATeFISCO';
 
 export const linkIssue = (assunto, mensagem) => `${REPOSITORIO}/issues/new?${new URLSearchParams({ title: `${assunto}: ${mensagem.replace(/\s+/g, ' ').slice(0, 60)}`, body: mensagem })}`;
-export const corpoEmail = (chave, assunto, mensagem, email) => ({ access_key: chave, subject: `CATMAT e-Fisco: ${assunto}`, from_name: 'Site CATMAT e-Fisco', message: mensagem, ...(email ? { email, replyto: email } : {}) });
+export const corpoEmail = (chave, assunto, mensagem, email) => ({ access_key: chave, subject: `CATeFISCO: ${assunto}`, from_name: 'Site CATeFISCO', message: mensagem, ...(email ? { email, replyto: email } : {}) });
 
 export function iniciarContato(chave = CHAVE) {
   const $ = (id) => document.getElementById(id), janela = $('contato'), form = $('form-contato'), situacao = $('contato-situacao');
