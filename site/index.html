@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CATMAT e CATSER com código e-Fisco PE</title>
+<meta name="description" content="Pesquise um objeto e veja, juntos, o código CATMAT ou CATSER, a classe e os itens e-Fisco de Pernambuco mais compatíveis. Gratuito e sem cadastro.">
+<meta name="author" content="Filipe Gomes">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23124e78'/%3E%3Cpath d='M8 11h7M8 16h7M8 21h7M19 16h5m-2-3 3 3-3 3' stroke='white' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo">
+  <div class="largura">
+    <h1>Um objeto, os dois códigos</h1>
+    <p class="intro">Encontre o CATMAT ou CATSER e a classe e os itens e-Fisco de Pernambuco correspondentes em uma única busca.</p>
+    <form id="form" role="search">
+      <label for="q" class="oculto">Objeto ou código</label>
+      <input id="q" name="q" type="search" autocomplete="off" autofocus enterkeyhint="search" placeholder="Ex.: cadeira giratória, papel a4, 429814-4">
+      <button type="submit">Buscar</button>
+    </form>
+    <fieldset class="tipos">
+      <legend class="oculto">Tipo de objeto</legend>
+      <label><input type="radio" name="tipo" value="" checked><span>Tudo</span></label>
+      <label><input type="radio" name="tipo" value="M"><span>Materiais (CATMAT)</span></label>
+      <label><input type="radio" name="tipo" value="S"><span>Serviços (CATSER)</span></label>
+      <label><input type="radio" name="tipo" value="E"><span>Itens e-Fisco</span></label>
+    </fieldset>
+    <p class="unidade"><label for="unidade">Itens e-Fisco nas compras de</label>
+      <select id="unidade" disabled><option value="">Qualquer unidade</option></select></p>
+  </div>
+</header>
+<main class="largura">
+  <div id="diretos"></div>
+  <p id="estado" role="status" aria-live="polite">Carregando os catálogos…</p>
+  <section id="inicio" hidden>
+    <h2>Experimente</h2>
+    <p class="exemplos" id="exemplos"></p>
+    <h2>Como ler o resultado</h2>
+    <dl class="niveis">
+      <div><dt><span class="nivel n2">Alta</span></dt><dd>O nome do objeto e a classe federal apontam para a mesma classe e-Fisco.</dd></div>
+      <div><dt><span class="nivel n1">Média</span></dt><dd>Há mais de uma classe plausível. Compare as alternativas.</dd></div>
+      <div><dt><span class="nivel n0">Baixa</span></dt><dd>Vínculo só por semelhança de texto. Confirme antes de usar.</dd></div>
+    </dl>
+  </section>
+  <ol id="lista"></ol>
+</main>
+<footer class="largura">
+  <p><strong>As classes e os itens e-Fisco são sugestões automáticas.</strong> Não existe tabela oficial ligando os dois catálogos. Confirme no
+  <a href="https://efisco.sefaz.pe.gov.br/sfi_fin_gbp/PRConsultarCatalogoMaterial" target="_blank" rel="noopener">catálogo de materiais e serviços do e-Fisco</a> antes de usar no processo.</p>
+  <h2 id="fontes">De onde vêm os dados</h2>
+  <dl class="fontes">
+    <div><dt>CATMAT e CATSER</dt><dd><a href="https://dadosabertos.compras.gov.br" target="_blank" rel="noopener">Dados abertos do Compras.gov.br</a>. <span id="data"></span> Códigos criados ou desativados depois disso não aparecem.</dd></div>
+    <div><dt>Classes e-Fisco</dt><dd>Relatório de grupos e classes da SEFAZ-PE, emitido em 28/12/2026. Ele não lista os itens.</dd></div>
+    <div><dt>Itens e-Fisco</dt><dd><span id="n-itens"></span> itens retirados de compras da Saúde de Pernambuco no <a href="https://pncp.gov.br" target="_blank" rel="noopener">PNCP</a> e dos <a href="https://dados.pe.gov.br/dataset/contratos-peintegrado" target="_blank" rel="noopener">contratos do PE Integrado</a> (SAD-PE, licença Creative Commons Atribuição). <strong>Não é o catálogo completo:</strong> se um item não aparece aqui, ele ainda pode existir no e-Fisco. Há compras que não foram concluídas, e algum item pode estar inativo.</dd></div>
+    <div><dt>Ligação entre eles</dt><dd>Calculada por este projeto, por regras e semelhança de texto. Não é informação oficial.</dd></div>
+  </dl>
+  <p>Projeto independente, sem vínculo com o Governo Federal ou o Governo de Pernambuco. Suas buscas não saem do navegador.</p>
+  <h2>Faltou algo?</h2>
+  <p>Avise se um item não aparece, se um código está errado ou se a sua equipe usa outro nome para o objeto. <button type="button" class="mais" data-contato="">Enviar sugestão ou correção</button></p>
+  <p class="autoria">Criado por <a href="https://github.com/filipegomes" target="_blank" rel="author noopener">Filipe Gomes</a>. <a href="https://github.com/filipegomes/CatMat-eFisco" target="_blank" rel="noopener">Código aberto</a> sob a licença Apache 2.0: use e adapte à vontade, mantendo o crédito ao autor.</p>
+</footer>
+<dialog id="contato" aria-labelledby="contato-titulo">
+  <form id="form-contato" novalidate>
+    <h2 id="contato-titulo">Sugestão ou correção</h2>
+    <label for="contato-assunto">Assunto</label>
+    <select id="contato-assunto">
+      <option>Item que não aparece</option>
+      <option>Código ou ligação errada</option>
+      <option>Outro nome para um objeto</option>
+      <option>Problema no site</option>
+      <option>Outra sugestão</option>
+    </select>
+    <label for="contato-mensagem">Mensagem</label>
+    <textarea id="contato-mensagem" rows="6" maxlength="3000" placeholder="Se souber, inclua o código e onde ele aparece."></textarea>
+    <div id="contato-email-campo" hidden><label for="contato-email">Seu e-mail, se quiser resposta</label>
+      <input id="contato-email" type="email" autocomplete="email"></div>
+    <p class="menor" id="contato-nota"></p>
+    <p id="contato-situacao" role="status" aria-live="polite"></p>
+    <div class="botoes"><button type="submit" id="contato-enviar">Enviar</button><button type="button" id="contato-fechar">Fechar</button></div>
+  </form>
+</dialog>
+<div id="aviso" role="status" aria-live="polite"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

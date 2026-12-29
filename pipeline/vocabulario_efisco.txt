@@ -1,0 +1,95 @@
+# Objetos típicos de cada classe e-Fisco. Completa descrições genéricas do relatório da SEFAZ.
+2304 : ambulancia, onibus, micro-onibus, van, automovel, carro de passeio
+2303 : caminhao, caminhonete, furgao, pick-up
+2305 : viatura, ambulancia, caminhao pipa, carro de bombeiro
+2301 : motocicleta, moto, bicicleta, triciclo, quadriciclo
+2610 : pneu, camara de ar, protetor de pneu
+3510 : lavadora de roupas, secadora, ferro de passar, centrifuga de roupa
+4110 : geladeira, refrigerador, freezer, bebedouro, frigobar, camara fria
+4101 : ar condicionado, split, condicionador de ar
+4120 : ar condicionado, climatizador
+4130 : ventilador, exaustor, circulador de ar, cortina de ar
+4210 : extintor, hidrante, mangueira de incendio, esguicho, sprinkler
+4240 : capacete de seguranca, oculos de protecao, protetor auricular, luva de protecao, cinto de seguranca, mascara respiratoria, bota de seguranca, EPI
+4510 : torneira, chuveiro, vaso sanitario, pia, lavatorio, sifao, registro, valvula de descarga, caixa de descarga
+4610 : filtro de agua, purificador de agua, dessalinizador
+5110 : serra, serrote, faca, tesoura, enxada, machado, foice, formao, lima
+5120 : martelo, chave de fenda, chave inglesa, marreta, pa, picareta, torques, chave combinada, chave phillips
+5125 : trena, paquimetro, micrometro, nivel, esquadro, prumo
+5130 : furadeira, parafusadeira, esmerilhadeira, lixadeira, serra circular, broca, serra tico-tico
+5140 : alicate universal, alicate de corte, alicate de pressao
+5325 : cadeado, dobradica, abracadeira, fechadura, gancho, suporte, bucha de fixacao
+5520 : porta, janela, fechadura, portao, basculante
+5601 : cimento, areia, brita, cal, gesso, argamassa
+5620 : tijolo, bloco, vidro, telha, ceramica, piso, azulejo
+5650 : telha, forro, calha, rufo
+5801 : telefone, celular, aparelho telefonico, central telefonica, pabx, smartphone
+5802 : radio transmissor, walkie talkie, radio comunicador
+5925 : disjuntor
+5930 : interruptor, chave eletrica, chave seccionadora
+5935 : tomada, plugue, conector, extensao eletrica, adaptador
+5965 : microfone, fone de ouvido, caixa de som, alto-falante, headset
+6135 : pilha, bateria alcalina, pilha palito, bateria de litio
+6140 : bateria automotiva, bateria estacionaria, bateria recarregavel, pilha recarregavel
+6145 : fio, cabo eletrico, cabo flexivel, cordao eletrico
+6201 : lampada led, lampada fluorescente, lampada incandescente
+6210 : luminaria, refletor, plafon, poste de iluminacao
+6501 : cama hospitalar, maca, cadeira de rodas, mesa cirurgica, biombo, suporte de soro
+6506 : monitor multiparametro, desfibrilador, ventilador pulmonar, eletrocardiografo, bomba de infusao, autoclave, ultrassom
+6513 : resina odontologica, amalgama, anestesico odontologico, broca odontologica
+6521 : pinca cirurgica, bisturi, tesoura cirurgica, afastador, porta agulha, estetoscopio
+6526 : seringa, agulha, luva cirurgica, luva de procedimento, gaze, atadura, esparadrapo, cateter, sonda, equipo, fio de sutura, compressa, algodao, mascara cirurgica, fralda geriatrica, curativo, coletor de urina
+6531 : medicamento, comprimido, capsula, solucao injetavel, xarope, pomada
+6536 : vacina, soro, imunoglobulina
+6541 : alcool 70, clorexidina, iodopovidona, antisseptico, alcool etilico, alcool gel
+6556 : cadeira de rodas, muleta, andador, protese, ortese, bengala, colete ortopedico
+6571 : bequer, pipeta, tubo de ensaio, erlenmeyer, proveta, lamina, balao volumetrico
+6572 : avental, jaleco, touca, propé, campo cirurgico, pijama cirurgico
+6640 : balanca, multimetro, termometro, manometro, voltimetro, amperimetro, medidor
+6750 : televisor, televisao, caixa de som, amplificador, mesa de som, dvd, gravador
+6730 : projetor multimidia, datashow, tela de projecao
+6810 : acido, alcool etilico, reagente quimico, cloreto, sulfato, hidroxido
+7101 : cadeira, poltrona, sofa, longarina, banco, banqueta
+7102 : mesa, bancada, estacao de trabalho, escrivaninha
+7103 : armario, estante, arquivo, gaveteiro, prateleira, roupeiro
+7120 : carteira escolar, quadro branco, lousa, cadeira universitaria, conjunto aluno
+7106 : cama, colchao, beliche, guarda-roupa
+7210 : lencol, cobertor, travesseiro, toalha de mesa, fronha, colcha, pano de prato, rede de dormir
+7230 : balde, bacia, garrafa termica, lixeira, copo, jarra, cesto
+7310 : fogao, forno, micro-ondas, liquidificador, batedeira, cafeteira, geladeira, coifa
+7320 : panela, frigideira, caldeirao, assadeira, tabua de corte, escorredor, faca de cozinha
+7330 : prato, copo, xicara, talher, garfo, faca de mesa, colher, bandeja, copo descartavel
+7501 : caneta, lapis, borracha, papel a4, clipe, grampeador, pasta, caderno, cola, envelope, bloco, livro ata, marcador de texto, fita adesiva, tesoura
+7505 : caneta, papel oficio, pasta, livro de ata, livro de protocolo, etiqueta, envelope
+7601 : livro didatico, livro tecnico, livro
+7810 : bola, rede de volei, trave, raquete, tatame, luva de boxe
+7820 : brinquedo, jogo educativo, boneca, quebra-cabeca, domino, xadrez
+7840 : trofeu, medalha, placa comemorativa
+7710 : violao, viola, guitarra, teclado, flauta, tambor, violino, trompete
+7901 : vassoura, rodo, esponja, pano de chao, balde, flanela, escova sanitaria, saco de lixo, luva de borracha, pa de lixo
+7902 : detergente, desinfetante, sabao em po, sabao em barra, agua sanitaria, alcool, limpador, cera
+7930 : detergente, desinfetante, sabao, agua sanitaria, lustra moveis, saponaceo
+7940 : inseticida, raticida, aromatizante de ambiente, repelente
+8421 : uniforme, farda, camisa, calca, jaleco
+8431 : camisa, calca, camiseta, bermuda, bone, sapato, tenis, sandalia, meia, bota
+8501 : sabonete, shampoo, creme dental, escova dental, papel higienico, papel toalha, fralda descartavel, absorvente, desodorante, aparelho de barbear
+8510 : fralda descartavel, sabonete, shampoo, protetor solar, talco, creme dental
+8530 : papel higienico, papel toalha, lenco de papel, guardanapo
+8601 : cartucho de tinta, toner, fita para impressora, pen drive, mouse pad, midia
+8610 : computador, notebook, desktop, servidor, workstation, tablet, microcomputador
+8611 : impressora, multifuncional, plotter
+8612 : disco rigido, hd externo, storage, ssd, pen drive
+8613 : teclado, mouse, scanner, leitor de codigo de barras, webcam, mesa digitalizadora
+8614 : nobreak, estabilizador, filtro de linha
+8615 : switch, roteador, access point, hub, rack de rede
+8690 : memoria ram, placa mae, processador, monitor de video, fonte de alimentacao, placa de video
+8901 : acucar, bala, chocolate, bombom, pirulito
+8902 : cafe, cha, achocolatado, leite em po, suco em po
+8904 : agua mineral, suco, refrigerante
+8905 : carne bovina, frango, peixe, carne suina, visceras
+8910 : leite, queijo, manteiga, iogurte, requeijao, creme de leite
+8915 : fruta, verdura, legume, tomate, cebola, batata, banana, laranja
+8920 : arroz, feijao, leguminosa, lentilha, grao de bico, farinha, milho, fuba, aveia, farinha de trigo
+8925 : macarrao, pao, biscoito, bolacha, bolo, torrada
+8955 : oleo de soja, azeite, margarina, banha
+8960 : sal, vinagre, pimenta, colorau, molho de tomate, alho, oregano
