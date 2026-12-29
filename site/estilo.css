@@ -30,12 +30,23 @@ h1 { margin: 0; line-height: 0; } h1 a { display: inline-block; } h1 img { width
 .tipos input:focus-visible + span { outline: 3px solid var(--foco); outline-offset: 2px; }
 
 .unidade { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .6rem; margin: .8rem 0 0; font-size: .92rem; color: var(--suave); }
-.unidade select { font: inherit; max-width: 100%; padding: .3rem .5rem; border: 1px solid #b9cfdb; border-radius: .4rem; background: #fff; color: var(--tinta); }
+.combo { position: relative; flex: 0 1 26rem; min-width: min(100%, 16rem); }
+#unidade { width: 100%; padding: .4rem 2.2rem .4rem .7rem; font: inherit; border: 1px solid #b9cfdb; border-radius: .4rem; background: #fff; color: var(--tinta); text-overflow: ellipsis; }
+.combo::after { content: ""; position: absolute; right: .9rem; top: .72rem; width: .5rem; height: .5rem; border: solid var(--marinho); border-width: 0 2px 2px 0; transform: rotate(45deg); pointer-events: none; }
+.combo:has(#unidade-limpar:not([hidden]))::after { display: none; }
+#unidade-limpar { position: absolute; right: .2rem; top: .2rem; width: 1.8rem; height: 1.8rem; font: inherit; font-size: 1.2rem; line-height: 1; border: 0; background: none; color: var(--marinho); cursor: pointer; }
+#unidade-painel { position: absolute; z-index: 2; left: 0; right: 0; top: calc(100% + .25rem); background: var(--papel); color: var(--tinta); border: 1px solid #b9cfdb; border-radius: .5rem; box-shadow: 0 .5rem 1.4rem #17376b2e; overflow: hidden; }
+#unidade-dica { margin: 0; padding: .5rem .8rem; background: var(--azul-claro); color: var(--marinho); font-size: .88rem; }
+#unidades { list-style: none; margin: 0; padding: .25rem 0; max-height: 17rem; overflow: auto; }
+#unidades li { padding: .4rem .8rem; cursor: pointer; } #unidades li:hover, #unidades li.ativa { background: var(--ceu); } #unidades li[aria-selected=true] { font-weight: 600; }
+.oficiais { display: flex; flex-wrap: wrap; gap: .2rem .9rem; margin: .8rem 0 0; font-size: .92rem; color: var(--suave); } .oficiais a::after { content: " ↗"; }
+.tag { display: inline-block; padding: 0 .5rem; border-radius: 1rem; background: var(--sol); color: var(--marinho); font-size: .78rem; font-weight: 600; line-height: 1.5; white-space: nowrap; }
+.apelidos { margin: 0; } .apelidos .mais { display: block; } .botoes-faltou { display: flex; flex-wrap: wrap; gap: 0 .6rem; }
 #estado { margin: 1.2rem 0 .8rem; color: var(--suave); }
 h2 { color: var(--marinho); font-size: 1.05rem; margin: 1.6rem 0 .5rem; }
 .exemplos { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; }
 .exemplos button { font: inherit; padding: .35rem .8rem; color: var(--azul); background: var(--papel); border: 1px solid var(--linha); border-radius: .4rem; cursor: pointer; }
-.niveis { margin: 0; } .niveis div { display: flex; gap: .8rem; padding: .35rem 0; } .niveis dt { flex: 0 0 4.5rem; } .niveis dd { margin: 0; }
+.niveis { margin: 0; } .niveis div { display: flex; gap: .8rem; padding: .35rem 0; } .niveis dt { flex: 0 0 6.2rem; } .niveis dd { margin: 0; }
 
 .quem { display: grid; grid-template-columns: 1.25fr 1fr; align-items: center; margin-top: 2rem; background: var(--papel); border: 1px solid var(--linha); border-radius: .8rem; overflow: hidden; }
 .quem img { display: block; width: 100%; height: 100%; object-fit: cover; } .quem > div { padding: 1.1rem 1.4rem; } .quem h2 { margin: 0; font-size: 1.2rem; } .quem p { margin: .5rem 0 0; }
@@ -75,7 +86,7 @@ summary { padding: .7rem 1.1rem; cursor: pointer; font-weight: 600; font-size: .
 .copiar { font: inherit; font-size: .85rem; padding: .15rem .6rem; border: 1px solid var(--linha); border-radius: .3rem; background: none; color: var(--azul); cursor: pointer; }
 footer { margin-top: 2.5rem; padding: 1.2rem 0 2.5rem; border-top: 1px solid var(--linha); font-size: .9rem; color: var(--suave); }
 .fontes { margin: 0; } .fontes div { display: grid; grid-template-columns: 9rem 1fr; gap: .2rem 1rem; padding: .5rem 0; border-top: 1px solid var(--linha); } .fontes dt { font-weight: 600; color: var(--tinta); } .fontes dd { margin: 0; }
-footer .mais { display: block; } .falta { display: block; } .autoria { margin-top: 1.6rem; padding-top: 1rem; border-top: 1px solid var(--linha); }
+.falta { display: block; } .autoria { margin-top: 1.6rem; padding-top: 1rem; border-top: 1px solid var(--linha); }
 #contato { width: min(100% - 2rem, 32rem); padding: 1.3rem 1.4rem; border: 1px solid var(--linha); border-radius: .7rem; background: var(--papel); color: var(--tinta); } #contato::backdrop { background: #0009; }
 #contato h2 { margin: 0 0 .4rem; font-size: 1.2rem; } #contato label { display: block; margin: .8rem 0 .25rem; font-weight: 600; font-size: .92rem; }
 #contato :is(select, textarea, input) { width: 100%; padding: .55rem .7rem; font: inherit; color: inherit; background: var(--fundo); border: 1px solid var(--linha); border-radius: .4rem; } #contato textarea { resize: vertical; }

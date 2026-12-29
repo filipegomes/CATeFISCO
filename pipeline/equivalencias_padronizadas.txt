@@ -1,0 +1,42 @@
+# Classes comuns do e-Fisco : classe "Cadastro Padronizado" equivalente : condição
+# A SEFAZ mantém as duas; a padronizada é a mais nova (a 6590 se diz parte do "novo cadastro") e vem primeiro no site.
+# Condição vazia: só troca a ordem quando a padronizada já está entre as sugestões.
+# "sempre": as duas classes têm o mesmo escopo, então a padronizada entra mesmo que não tenha sido sugerida.
+# Palavras: vale quando o nome do objeto começa por uma delas; nesse caso a padronizada também entra.
+0402 : 0415 : sempre
+0409 : 0414 : sempre
+0501 : 0515 : sempre
+0505 : 0512 : sempre
+0504 : 0513 : manutencao de sistemas de refrigeracao, instalacao manutencao ar condicionado
+0901 0902 : 0914 : prestacao de servico de limpeza
+2340 : 2301 :
+2350 : 2303 :
+2310 : 2304 :
+4120 : 4101 :
+4510 4550 : 4501 :
+5610 : 5601 :
+6240 : 6201 : sempre
+6250 6210 : 6202 :
+6430 : 6401 :
+6531 : 6590 :
+# 7105 e as outras classes de móveis se dividem em cinco padronizadas, conforme o móvel
+7105 7110 7112 7114 7120 7130 7140 : 7101 : cadeira, poltrona, sofa, banco, banqueta, assento, longarina, puff
+7105 7110 7112 7114 7120 7130 7140 : 7102 : mesa, balcao, estacao de trabalho
+7105 7110 7112 7114 7120 7130 7140 : 7103 : armario, estante, estantes, arquivo, gaveteiro
+7105 7110 7112 7114 7120 7130 7140 : 7104 : conjunto mesa, conjunto mesas, conjunto escolar
+7105 7110 7112 7114 7120 7130 7140 : 7106 : cama, beliche, colchao
+7505 7510 7520 : 7501 :
+# a descrição da 7501 cita papéis e cartolina
+9310 : 7501 : papel, cartolina
+7610 : 7601 : sempre
+7920 : 7901 : sempre
+7930 : 7902 :
+8510 8520 8530 : 8501 :
+8510 : 8501 : sabonete
+8691 8695 : 8601 :
+8720 : 8701 : sempre
+8730 : 8702 : sempre
+8930 : 8901 :
+8950 : 8903 :
+8965 : 8902 :
+8970 : 8904 : sempre

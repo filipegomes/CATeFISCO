@@ -265,14 +265,17 @@ def classes_dos_itens(itens, servico):
 
 def vincular(indice, itens):
     termos = json.loads((SAIDA / "termos.json").read_text())
+    # classes na ordem calculada: no índice, a padronizada vem primeiro só para exibição
+    calculadas = json.loads((DADOS / "vinculos.json").read_text())
     ligacoes = {}
     for chave, servico in (("materiais", False), ("servicos", True)):
         sel = [i for i, r in enumerate(itens) if not OBRA.match(r[1]) and bool(SERVICO.match(r[1])) == servico]
         sub, objs = [itens[i] for i in sel], indice[chave]
+        classes_obj = [[c for c, _ in calculadas["servico" if servico else "pdm"][str(o[0])]["classes"][:3]] for o in objs]
         nomes = [" ".join(o[1].split()).lower()[:300] for o in objs]
         ci, vc = classes_dos_itens(sub, servico)
         vn = embutir_aos_poucos([partes(d)[0].lower() for _, d, *_ in sub], "itnome_s" if servico else "itnome_m")
-        s = pontuar(nomes, embutir(nomes, "obj_" + chave), sub, vn, vc, [o[5] for o in objs], ci,
+        s = pontuar(nomes, embutir(nomes, "obj_" + chave), sub, vn, vc, classes_obj, ci,
                     termos if not servico else nomes, servico)
         lista = []
         for linha in s:

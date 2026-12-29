@@ -17,7 +17,30 @@ def gravar(nome, obj):
     p = SAIDA / nome; p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(json.dumps(obj, ensure_ascii=False, separators=(",", ":")))
 
+def ler_padronizadas():
+    regras = []
+    for linha in (Path(__file__).parent / "equivalencias_padronizadas.txt").read_text().splitlines():
+        if linha.strip() and linha[0] != "#":
+            comuns, padrao, quando = (x.strip() for x in linha.split(":"))
+            regras.append((comuns.split(), padrao, quando == "sempre", [] if quando == "sempre" else [q.strip() for q in quando.split(",") if q.strip()]))
+    return regras
+
+def padronizar(nome, classes, regras):
+    """Põe a classe "Cadastro Padronizado" antes da classe comum equivalente. Devolve as três primeiras."""
+    n, saida = norm(nome) + " ", list(classes)
+    for comuns, padrao, sempre, inicios in regras:
+        if inicios and not any(n.startswith(i + " ") for i in inicios):
+            continue
+        onde = min((saida.index(c) for c in comuns if c in saida), default=None)
+        if onde is None or (padrao in saida and saida.index(padrao) < onde) or (padrao not in saida and not sempre and not inicios):
+            continue
+        if padrao in saida:
+            saida.remove(padrao)
+        saida.insert(onde, padrao)
+    return saida[:3]
+
 def main():
+    regras = ler_padronizadas()
     efisco, pdm, serv, itens, vinc = (ler(n) for n in ("efisco.json", "catmat_pdm.json", "catser.json", "catmat_itens.json", "vinculos.json"))
     por_pdm = collections.defaultdict(list)
     for i in itens:
@@ -31,7 +54,7 @@ def main():
         v = vinc["pdm"][str(p["codigoPdm"])]
         classes[p["codigoClasse"]] = limpo(p["nomeClasse"])
         posicao[p["codigoPdm"]] = len(materiais)
-        materiais.append([p["codigoPdm"], limpo(p["nomePdm"]), p["codigoClasse"], len(lista), v["nivel"], [c for c, _ in v["classes"][:3]]])
+        materiais.append([p["codigoPdm"], limpo(p["nomePdm"]), p["codigoClasse"], len(lista), v["nivel"], padronizar(p["nomePdm"], [c for c, _ in v["classes"]], regras)])
         nome, freq = set(norm(p["nomePdm"]).split()), collections.Counter()
         for i in lista:
             freq.update(set(norm(i["descricaoItem"]).split()) - nome - VAZIAS)
@@ -39,9 +62,9 @@ def main():
     servicos = []
     for s in sorted(serv, key=lambda s: s["codigoServico"]):
         v = vinc["servico"][str(s["codigoServico"])]
-        servicos.append([s["codigoServico"], limpo(s["nomeServico"]), limpo(s["nomeGrupo"]), 1, v["nivel"], [c for c, _ in v["classes"][:3]]])
+        servicos.append([s["codigoServico"], limpo(s["nomeServico"]), limpo(s["nomeGrupo"]), 1, v["nivel"], padronizar(s["nomeServico"], [c for c, _ in v["classes"]], regras)])
     gravar("indice.json", {
-        "gerado": datetime.date.today().isoformat(),
+        "gerado": datetime.date.fromtimestamp((DADOS / "catmat_itens.json").stat().st_mtime).isoformat(),  # dia em que o catálogo federal foi baixado
         "totais": {"itens": sum(m[3] for m in materiais), "servicos": len(servicos), "efisco": sum(r["tipo"] == "classe" for r in efisco)},
         "efisco": {r["codigo"]: [limpo(r["nome"]), limpo(r["descricao"])] for r in efisco},
         "classes": classes, "materiais": materiais, "servicos": servicos})

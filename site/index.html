@@ -47,8 +47,15 @@
       <label><input type="radio" name="tipo" value="S"><span>Serviços (CATSER)</span></label>
       <label><input type="radio" name="tipo" value="E"><span>Itens e-Fisco</span></label>
     </fieldset>
-    <p class="unidade"><label for="unidade">Itens e-Fisco nas compras de</label>
-      <select id="unidade" disabled><option value="">Qualquer unidade</option></select></p>
+    <div class="unidade"><label for="unidade">Itens e-Fisco nas compras de</label>
+      <div class="combo">
+        <input id="unidade" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="unidades" autocomplete="off" spellcheck="false" placeholder="Todos. Digite para buscar um órgão" disabled>
+        <button type="button" id="unidade-limpar" aria-label="Voltar a qualquer unidade" hidden>×</button>
+        <div id="unidade-painel" hidden><p id="unidade-dica" role="status"></p><ul id="unidades" role="listbox" aria-label="Órgãos e unidades"></ul></div>
+      </div></div>
+    <p class="oficiais">Consultar direto no sistema oficial:
+      <a href="https://catalogo.compras.gov.br/cnbs-web/busca" target="_blank" rel="noopener">CATMAT e CATSER</a>
+      <a href="https://efisco.sefaz.pe.gov.br/sfi_fin_gbp/PRConsultarCatalogoMaterial" target="_blank" rel="noopener">e-Fisco</a></p>
   </div>
 </header>
 <main class="largura">
@@ -62,7 +69,10 @@
       <div><dt><span class="nivel n2">Alta</span></dt><dd>O nome do objeto e a classe federal apontam para a mesma classe e-Fisco.</dd></div>
       <div><dt><span class="nivel n1">Média</span></dt><dd>Há mais de uma classe plausível. Compare as alternativas.</dd></div>
       <div><dt><span class="nivel n0">Baixa</span></dt><dd>Vínculo só por semelhança de texto. Confirme antes de usar.</dd></div>
+      <div><dt><span class="tag">Padronizada</span></dt><dd>A classe faz parte do “Cadastro Padronizado” da SEFAZ e aparece antes da classe comum equivalente. Confirme no e-Fisco qual delas o seu processo deve usar.</dd></div>
     </dl>
+    <h2>Pode buscar pelo apelido</h2>
+    <p class="apelidos">A busca reconhece alguns nomes do dia a dia, como jelco e band-aid, e nomes comerciais de medicamentos, como Novalgina. Essa lista é deste projeto, não é oficial e ainda está incompleta. O nome comercial serve só para achar o princípio ativo. <button type="button" class="mais" data-contato="Outro nome para um objeto">Sugerir outro nome</button></p>
     <div class="quem">
       <img src="img/banner.jpg" width="1280" height="640" loading="lazy" alt="CATeFISCO, um gato cinza de óculos e crachá, trabalha no computador de uma repartição. Na mesa há pastas de CATMAT, CATSER e eFISCO.">
       <div><h2>Quem é o CATeFISCO?</h2>
@@ -86,7 +96,7 @@
   <div class="faltou">
   <img src="img/gato-cafe.webp" width="410" height="440" loading="lazy" alt="">
   <div><h2>Faltou algo?</h2>
-  <p>Avise se um item não aparece, se um código está errado ou se a sua equipe usa outro nome para o objeto. <button type="button" class="mais" data-contato="">Enviar sugestão ou correção</button></p></div>
+  <p>Avise se um item não aparece, se um código está errado ou se a sua equipe usa outro nome para o objeto. </p><p class="botoes-faltou"><button type="button" class="mais" data-contato="">Enviar sugestão ou correção</button> <button type="button" class="mais" data-contato="Outro nome para um objeto">Sugerir outro nome</button></p></div>
   </div>
   <p class="autoria">Criado por <a href="https://github.com/filipegomes" target="_blank" rel="author noopener">Filipe Gomes</a>. <a href="https://github.com/filipegomes/CATeFISCO" target="_blank" rel="noopener">Código aberto</a> sob a licença Apache 2.0: use e adapte à vontade, mantendo o crédito ao autor.</p>
 </footer>

@@ -42,6 +42,8 @@ Não existe tabela oficial entre os catálogos. Cada objeto recebe até três cl
 2. **Similaridade semântica**, com um modelo multilíngue que roda localmente.
 3. **Similaridade de texto**, que cobre siglas e termos técnicos.
 
+O e-Fisco mantém, para vários assuntos, uma classe comum e outra do "Cadastro Padronizado" (7505 e 7501, 6531 e 6590). O site mostra a padronizada antes da comum equivalente e a marca com a etiqueta "Padronizada". Os pares estão em `pipeline/equivalencias_padronizadas.txt` e são aplicados no passo 4. A SEFAZ não publica essa correspondência: ela foi montada pelos nomes e descrições das classes.
+
 Para corrigir um vínculo, edite as equivalências ou `pipeline/vocabulario_efisco.txt` e rode os passos 3 e 4.
 
 ## Itens e-Fisco
@@ -57,7 +59,7 @@ Na coleta de 29/12/2026 foram 6.113 compras no PNCP. Somadas aos contratos, dão
 
 São guardados código, descrição, ano e órgãos compradores. O dígito verificador é conferido.
 
-A busca iguala medidas ("10 ml" e "10,00ML"), aceita erro de digitação e conhece apelidos ("soro fisiológico" é "cloreto de sódio"). Para acrescentar um apelido, edite `APELIDOS` em `site/busca.js`. O endereço guarda a busca: `?tipo=E&unidade=Hospital+Geral+de+Areias` abre os itens que aparecem nas compras do hospital.
+A busca iguala medidas ("10 ml" e "10,00ML"), aceita erro de digitação e conhece apelidos ("soro fisiológico" é "cloreto de sódio"). Também reconhece nomes comerciais de medicamentos ("Novalgina" é "dipirona"). Para acrescentar um apelido, edite `APELIDOS` em `site/busca.js`; para um nome comercial, `site/marcas.js`. Os testes conferem se cada nome comercial leva a um item. O endereço guarda a busca: `?tipo=E&unidade=Hospital+Geral+de+Areias` abre os itens que aparecem nas compras do hospital.
 
 Um item só é ligado a um objeto federal quando o objeto principal ("cadeira") ou o tipo de serviço ("manutenção") é o mesmo e o complemento combina. Sem isso, o botão "Achar CATMAT" busca pelo nome. Em sais e ácidos, o complemento precisa coincidir, porque trocá-lo muda a substância. Composições de obra (SINAPI, ORSE) não são ligadas a objetos.
 

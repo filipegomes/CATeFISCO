@@ -1,4 +1,6 @@
 // Motor de busca: roda inteiro no navegador, sem servidor e sem API.
+import { MARCAS } from './marcas.js';
+
 const VAZIAS = new Set('de da do das dos e em para com sem por a o as os no na nos nas ao um uma'.split(' '));
 
 // Termos do dia a dia -> termos usados nos catálogos.
@@ -15,6 +17,8 @@ const SINONIMOS = {
 const EXPRESSOES = [
   [/\b(papel )?(sulfite|oficio|resma)( de)?( papel)?( a4)?\b|\bpapel a4\b/, 'papel impressao formatado 297 210'],
   [/\bpapel a3\b/, 'papel impressao formatado 420 297'],
+  [/\bnoradrenalina\b/, 'norepinefrina'], [/\badrenalina\b/, 'epinefrina'], [/\bvitamina k\b/, 'fitomenadiona'],
+  ...MARCAS.map(([rx, , ativo]) => [rx, ativo]),
 ];
 export function traduzir(consulta) {
   const n = normalizar(consulta);
@@ -141,9 +145,9 @@ export class Busca {
     return { total: saida.length, resultados: saida.slice(0, limite).map((r) => r.doc) };
   }
 
-  // Busca reversa: objetos cuja sugestão principal é a classe e-Fisco informada.
+  // Busca reversa: objetos que têm a classe e-Fisco informada entre as sugestões; os que a têm em primeiro vêm antes.
   porClasseEfisco(codigo, limite = 60) {
-    const l = this.docs.filter((d) => d.efisco[0] === codigo).sort((a, b) => b.nivel - a.nivel || b.itens - a.itens);
+    const l = this.docs.filter((d) => d.efisco.includes(codigo)).sort((a, b) => a.efisco.indexOf(codigo) - b.efisco.indexOf(codigo) || b.nivel - a.nivel || b.itens - a.itens);
     return { total: l.length, resultados: l.slice(0, limite) };
   }
 
@@ -162,13 +166,14 @@ export function medidas(s) {
 
 // Apelidos de uso corrente -> nome que o e-Fisco adota. Todos conferidos na lista de itens.
 const APELIDOS = [
-  [/\b(papel a4|resma( de papel)?( a4)?)\b/, 'papel sulfite a4'], [/\bsoro fisiologico\b/, 'cloreto de sodio'], [/\bsoro glicosado\b/, 'glicose'], [/\b(jelco|abocath)\b/, 'cateter intravenoso'], [/\bbutterfly\b/, 'scalp'],
+  [/\b(papel a4|resma( de papel)?( a4)?)\b/, 'papel sulfite a4'], [/\bsoro fisiologico\b/, 'cloreto de sodio'], [/\bsoro glicosado\b/, 'glicose'], [/\b(jelco|gelco|abocath)\b/, 'cateter intravenoso'], [/\bbutterfly\b/, 'scalp'],
   [/\b(descarpack|descartex|caixa (de |para )?perfuro ?cortantes?)\b/, 'coletor perfuro cortante'], [/\b(torneirinha|three way)\b/, 'torneira de 3 vias'],
   [/\b(aparelho de pressao|tensiometro)\b/, 'esfigmomanometro'], [/\bband ?aid\b/, 'curativo adesivo'], [/\bmicroporosa\b/, 'micropore'],
+  [/\bnoradrenalina\b/, 'norepinefrina'], [/\badrenalina\b/, 'epinefrina'], [/\bvitamina k\b/, 'fitomenadiona'],
 ];
 export function apelido(consulta) {
-  const n = normalizar(consulta), a = APELIDOS.find(([rx]) => rx.test(n));
-  return a ? { termo: n.match(a[0])[0], nome: a[1], consulta: medidas(consulta).replace(a[0], a[1]) } : null;
+  const n = normalizar(consulta), acha = ([rx]) => rx.test(n), marca = MARCAS.find(acha), a = marca || APELIDOS.find(acha);
+  return a ? { termo: n.match(a[0])[0], nome: a[1], marca: Boolean(marca), consulta: medidas(consulta).replace(a[0], a[1]) } : null;
 }
 const palavrasItem = (s) => medidas(s).split(' ').filter((t) => t && !VAZIAS.has(t)).map(radical);
 const casa = (x, t) => x === t || (t.length > 2 && !/^\d/.test(t) && x.startsWith(t));
@@ -205,7 +210,7 @@ export class ItensEfisco {
 
   // Itens parecidos com o objeto; os que têm as características digitadas vêm primeiro.
   doObjeto(d, consulta = '') {
-    const l = (this.ligados[d.tipo][d.pos] || []).map((i) => this.itens[i]), doNome = new Set(tokens(d.nome)), q = palavrasItem(consulta).filter((t) => !doNome.has(t));
+    const l = (this.ligados[d.tipo][d.pos] || []).map((i) => this.itens[i]), doNome = new Set(tokens(d.nome)), q = palavrasItem(apelido(consulta)?.consulta || consulta).filter((t) => !doNome.has(t));
     if (!q.length || !l.length) return l;
     const pontos = new Map(l.map((x) => { const p = palavrasItem(x.desc); return [x, q.filter((t) => p.some((v) => casa(v, t))).length]; }));
     return [...l].sort((a, b) => pontos.get(b) - pontos.get(a));

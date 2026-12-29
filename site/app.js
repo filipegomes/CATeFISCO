@@ -1,5 +1,6 @@
 import { Busca, ItensEfisco, materialPorCodigo, filtrarItens, itemValido, formatarItem } from './busca.js';
 import { iniciarContato } from './contato.js';
+import { iniciarUnidades } from './unidades.js';
 
 const $ = (id) => document.getElementById(id);
 const NIVEIS = ['Baixa', 'Média', 'Alta'];
@@ -7,6 +8,7 @@ const EXEMPLOS = ['cadeira de escritório', 'papel a4', 'dipirona', 'notebook', 
 const LIMITE_ITENS = 100;
 const num = (n) => n.toLocaleString('pt-BR');
 let carregando = true;   // as características dos objetos chegam depois da primeira tela
+const unidade = iniciarUnidades(() => pesquisar());
 let busca, codigos, inativos, aguardando, itensEfisco;
 const escolhidos = new Map(); // objeto -> item e-Fisco escolhido para a cópia
 const CONSULTA_ITEM = 'https://efisco.sefaz.pe.gov.br/sfi_fin_gbp/PRConsultarCatalogoMaterial';
@@ -33,7 +35,11 @@ async function copiar(texto, msg) {
 function mostrarAviso() { $('aviso').classList.add('ver'); clearTimeout(relogio); relogio = setTimeout(() => $('aviso').classList.remove('ver'), 2200); }
 
 const botaoCodigo = (codigo, rotulo, ef) => el('button', { type: 'button', class: ef ? 'codigo ef' : 'codigo', title: `Copiar ${rotulo} ${codigo}`, 'aria-label': `Copiar ${rotulo} ${codigo}`, onclick: () => copiar(String(codigo), `${rotulo} ${codigo} copiado`) }, String(codigo));
-const linhaClasse = (c) => el('div', { class: 'classe' }, botaoCodigo(c, 'e-Fisco', true), el('span', {}, busca.efisco[c][0]));
+const PADRONIZADA = /CADASTRO PADRONIZADO/;
+function linhaClasse(c) {
+  const nome = busca.efisco[c][0], tag = PADRONIZADA.test(nome) ? el('span', { class: 'tag', title: 'Classe do “Cadastro Padronizado” da SEFAZ' }, 'Padronizada') : null;
+  return el('div', { class: 'classe' }, botaoCodigo(c, 'e-Fisco', true), el('span', {}, nome.replace(/ - CADASTRO PADRONIZADO$/, ''), tag ? ' ' : null, tag));
+}
 
 function textoProcesso(d, codigo, descricao) {
   const c = d.efisco[0], item = escolhidos.get(d);
@@ -47,7 +53,7 @@ function origem(x) {
   const resto = nomes.length - 1;
   return `${nomes.length ? nomes[0] + (resto ? ` e mais ${resto}` : '') + '. ' : ''}Última compra publicada em ${x.ano}.`;
 }
-const unidadeEscolhida = () => ($('unidade').value === '' ? null : Number($('unidade').value));
+const unidadeEscolhida = () => unidade.valor();
 
 function linhaItem(x, d, aoEscolher) {
   const escolhido = escolhidos.get(d) === x;
@@ -69,6 +75,7 @@ function acharFederal(x) {
 }
 
 const avisarFalta = (q) => el('button', { type: 'button', class: 'mais', 'data-contato': 'Item que não aparece', 'data-busca': q }, 'Avisar que falta este item');
+const sugerirNome = (q) => el('button', { type: 'button', class: 'mais', 'data-contato': 'Outro nome para um objeto', 'data-busca': q }, 'Tem outro nome? Sugerir');
 const avisoItens = () => el('p', { class: 'menor' }, 'Itens que aparecem em compras publicadas pelo Estado, concluídas ou não. Confirme se o item está ativo no ', el('a', { href: CONSULTA_ITEM, target: '_blank', rel: 'noopener' }, 'catálogo do e-Fisco'), '.');
 
 // Reserva o lugar no cartão e preenche quando os itens terminam de carregar.
@@ -89,19 +96,19 @@ function painelEfisco(d, consulta) {
 // Itens e-Fisco que atendem à busca: poucos no resultado geral, todos na aba própria.
 function painelDireto(q, tipo, limite) {
   if (!itensEfisco || /^[\d-]+$/.test(q)) return [];
-  const so = tipo === 'E', unidade = unidadeEscolhida(), r = itensEfisco.buscar(q, { tipo: so ? null : tipo || null, unidade, limite: limite || (so ? 50 : 5) });
-  const onde = unidade == null ? '' : ` nas compras de ${itensEfisco.unidades[unidade]}`;
-  if (!r.total) return so || unidade != null ? [el('p', { class: 'objeto' }, `Nenhum item e-Fisco encontrado${q ? ` para “${q}”` : ''}${onde}. Tente menos palavras${unidade == null ? '' : ' ou escolha “Qualquer unidade”'}. O item ainda pode existir no e-Fisco.`, q ? el('span', { class: 'falta' }, avisarFalta(q)) : null)] : [];
+  const so = tipo === 'E', un = unidadeEscolhida(), r = itensEfisco.buscar(q, { tipo: so ? null : tipo || null, unidade: un, limite: limite || (so ? 50 : 5) });
+  const onde = un == null ? '' : ` nas compras de ${itensEfisco.unidades[un]}`;
+  if (!r.total) return so || un != null ? [el('p', { class: 'objeto' }, `Nenhum item e-Fisco encontrado${q ? ` para “${q}”` : ''}${onde}. Tente menos palavras${un == null ? '' : ' ou escolha “Qualquer unidade”'}. O item ainda pode existir no e-Fisco.`, q ? el('span', { class: 'falta' }, avisarFalta(q), ' ', sugerirNome(q)) : null)] : [];
   const resta = r.total - r.resultados.length;
   return [el('section', { class: 'objeto itens' }, el('h2', {}, `${num(r.total)} ${r.total === 1 ? 'item' : 'itens'} e-Fisco${q ? ` para “${q}”` : ''}${onde}`),
-    r.apelido ? el('p', { class: 'menor' }, `No e-Fisco, “${r.apelido.termo}” aparece como “${r.apelido.nome}”.`) : null,
+    r.apelido ? el('p', { class: 'menor' }, r.apelido.marca ? `“${r.apelido.termo}” é nome comercial. A busca usou o princípio ativo: “${r.apelido.nome}”.` : `No e-Fisco, “${r.apelido.termo}” aparece como “${r.apelido.nome}”.`) : null,
     r.exatos < r.total ? el('p', { class: 'menor' }, r.exatos ? `${r.exatos === 1 ? 'Só o primeiro tem' : `Os ${r.exatos} primeiros têm`} todas as palavras; os demais são os mais próximos.` : 'Nenhum item tem todas as palavras; estes são os mais próximos.') : null, avisoItens(),
     el('ul', {}, ...r.resultados.map((x) => linhaItem(x))),
     resta ? el('button', { type: 'button', class: 'mais', onclick: () => {
       if (so) return $('diretos').replaceChildren(...painelDireto(q, tipo, r.resultados.length + 100));
       document.querySelector('[name=tipo][value=E]').checked = true; pesquisar();
     } }, so ? `Mostrar mais (${num(resta)} restantes)` : `Ver todos os ${num(r.total)} itens`) : null,
-    r.exatos ? null : el('p', { class: 'menor' }, 'Não era isso? O item ainda pode existir no e-Fisco. ', avisarFalta(q)))];
+    r.exatos ? null : el('p', { class: 'menor' }, 'Não era isso? O item ainda pode existir no e-Fisco. ', avisarFalta(q), ' ', sugerirNome(q)))];
 }
 
 function painelItens(d, consulta, codigoAlvo) {
@@ -180,7 +187,7 @@ async function resolverFederal(q, tipo) {
     if (busca.efisco[q]) {
       const r = busca.porClasseEfisco(q);
       saida.push(...r.resultados.filter((d) => !tipo || d.tipo === tipo).map((d) => [d]));
-      msg = `Classe e-Fisco ${q}: ${busca.efisco[q][0]}. ${num(r.total)} objetos têm essa classe como primeira sugestão.`;
+      msg = `Classe e-Fisco ${q}: ${busca.efisco[q][0]}. ${num(r.total)} objetos têm essa classe entre as sugestões.`;
     }
     return { msg, saida };
   }
@@ -192,18 +199,18 @@ async function resolverFederal(q, tipo) {
 
 let vez = 0;
 async function pesquisar(gravar = true) {
-  const q = $('q').value.trim(), tipo = document.querySelector('[name=tipo]:checked').value, minha = ++vez, un = $('unidade').value;
+  const q = $('q').value.trim(), tipo = document.querySelector('[name=tipo]:checked').value, minha = ++vez, un = unidade.valor(), temUn = un != null;
   if (!busca) return;
-  $('inicio').hidden = Boolean(q || un);
-  if (gravar) { const p = new URLSearchParams(); if (q) p.set('q', q); if (tipo) p.set('tipo', tipo); if (un) p.set('unidade', itensEfisco.unidades[un]); history.replaceState(null, '', p.size ? `?${p}` : location.pathname); }
+  $('inicio').hidden = Boolean(q || temUn);
+  if (gravar) { const p = new URLSearchParams(); if (q) p.set('q', q); if (tipo) p.set('tipo', tipo); if (temUn) p.set('unidade', itensEfisco.unidades[un]); history.replaceState(null, '', p.size ? `?${p}` : location.pathname); }
   const codigo = /^\d{1,8}(\s*-\s*\d)?$/.test(q);
   if (!q || (tipo === 'E' && !codigo)) {   // só itens e-Fisco: aba própria, ou uma unidade escolhida sem texto
     $('lista').replaceChildren();
     if (q) $('estado').textContent = 'Buscando nos itens e-Fisco…';
     await itensProntos;
     if (minha !== vez) return;
-    $('estado').textContent = !q && !un ? (tipo === 'E' ? 'Digite um objeto ou escolha uma unidade para ver os itens das compras dela.' : resumo) : !itensEfisco ? 'Não foi possível carregar os itens e-Fisco. Recarregue a página para tentar de novo.' : '';
-    $('diretos').replaceChildren(...(q || un ? painelDireto(q, 'E') : []));
+    $('estado').textContent = !q && !temUn ? (tipo === 'E' ? 'Digite um objeto ou escolha uma unidade para ver os itens das compras dela.' : resumo) : !itensEfisco ? 'Não foi possível carregar os itens e-Fisco. Recarregue a página para tentar de novo.' : '';
+    $('diretos').replaceChildren(...(q || temUn ? painelDireto(q, 'E') : []));
     return;
   }
   try {
@@ -212,7 +219,7 @@ async function pesquisar(gravar = true) {
     const cedo = carregando && !saida.length && !item;   // ainda não dá para dizer que nada foi encontrado
     $('estado').textContent = cedo ? 'Buscando…' : msg;
     $('lista').replaceChildren(...saida.map(([d, alvo]) => cartao(d, item ? item.desc : q, alvo)));
-    if (!cedo && !saida.length && !item && !msg.includes('não confere')) $('estado').append(' ', avisarFalta(q));
+    if (!cedo && !saida.length && !item && !msg.includes('não confere')) $('estado').append(' ', avisarFalta(q), ' ', sugerirNome(q));
     $('diretos').replaceChildren(...(item ? [el('div', { class: 'objeto itens' }, el('ul', {}, linhaItem(item)), avisoItens())] : []));
     if (!item) itensProntos.then(() => { if (minha === vez) $('diretos').replaceChildren(...painelDireto(q, tipo)); });
   } catch { if (minha === vez) $('estado').textContent = 'Não foi possível carregar os dados desta busca. Verifique a conexão e tente de novo.'; }
@@ -227,7 +234,6 @@ async function iniciar() {
   $('form').addEventListener('submit', (e) => { e.preventDefault(); clearTimeout(aguardando); pesquisar(); });
   $('q').addEventListener('input', () => { clearTimeout(aguardando); aguardando = setTimeout(pesquisar, 180); });
   document.querySelectorAll('[name=tipo]').forEach((x) => x.addEventListener('change', () => pesquisar()));
-  $('unidade').addEventListener('change', () => pesquisar());
   $('exemplos').append(...EXEMPLOS.map((t) => el('button', { type: 'button', onclick: () => { $('q').value = t; pesquisar(); } }, t)));
   try {
     const indice = await baixar('indice.json');
@@ -238,9 +244,9 @@ async function iniciar() {
   baixar('itens_efisco.json').then((d) => {
     itensEfisco = new ItensEfisco(d);
     $('n-itens').textContent = num(itensEfisco.itens.length);
-    $('unidade').append(...itensEfisco.unidades.map((u, i) => el('option', { value: i }, u))); $('unidade').disabled = false;
+    unidade.carregar(itensEfisco.unidades);
     const pedida = itensEfisco.unidades.indexOf(p.get('unidade'));
-    if (pedida >= 0) { $('unidade').value = pedida; liberarItens(); pesquisar(false); }
+    if (pedida >= 0) { unidade.definir(pedida); liberarItens(); pesquisar(false); }
   }).catch(() => { /* sem os itens, a busca por classe continua funcionando */ }).finally(() => liberarItens());
   await pesquisar(false);
   try { busca.adicionarTermos(await baixar('termos.json')); }
