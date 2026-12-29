@@ -2,7 +2,7 @@
 //  - sem CHAVE: abre uma issue já preenchida no GitHub (quem envia precisa de conta, e o texto fica público);
 //  - com CHAVE: vai para o e-mail do autor pelo Web3Forms. A chave é gratuita, criada em https://web3forms.com,
 //    e pode ficar pública: ela só permite enviar mensagens para o e-mail cadastrado.
-const CHAVE = '';
+const CHAVE = '1e3cf7f9-c903-44a3-9d8c-1a276db19533';
 const REPOSITORIO = 'https://github.com/filipegomes/CATeFISCO';
 
 export const linkIssue = (assunto, mensagem) => `${REPOSITORIO}/issues/new?${new URLSearchParams({ title: `${assunto}: ${mensagem.replace(/\s+/g, ' ').slice(0, 60)}`, body: mensagem })}`;

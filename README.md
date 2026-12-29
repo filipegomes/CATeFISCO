@@ -85,7 +85,7 @@ node --test testes/busca.test.mjs
 
 Use o botão "Enviar sugestão ou correção" no site ou [abra uma issue](https://github.com/filipegomes/CATeFISCO/issues/new). São úteis: itens que não aparecem, ligações erradas e nomes usados no dia a dia que a busca não reconhece.
 
-Sem configuração, o formulário do site abre uma issue preenchida, o que exige conta no GitHub. Para receber por e-mail, crie uma chave gratuita em <https://web3forms.com> e coloque-a em `CHAVE`, no arquivo `site/contato.js`.
+O formulário do site envia a mensagem para o e-mail do autor pelo [Web3Forms](https://web3forms.com), com a chave pública `CHAVE`, em `site/contato.js`. Se você reaproveitar o projeto, troque a chave pela sua. Com `CHAVE` vazia, o formulário abre uma issue preenchida no GitHub.
 
 ## Fontes
 
