@@ -5,6 +5,7 @@ import { Busca, ItensEfisco, itemValido, medidas, normalizar, radical, quaseIgua
 import { linkIssue, corpoEmail, modeloMensagem } from '../site/contato.js';
 import { MARCAS } from '../site/marcas.js';
 import { filtrarUnidades } from '../site/unidades.js';
+import { urlVisita } from '../site/visitas.js';
 
 const D = new URL('../site/dados/', import.meta.url);
 const ler = (n) => JSON.parse(readFileSync(new URL(n, D)));
@@ -17,6 +18,12 @@ test('contato: monta a issue e o e-mail', () => {
   const u = new URL(linkIssue('Item que não aparece', 'maca & cama\nlinha 2 #1'));
   assert.equal(u.searchParams.get('title'), 'Item que não aparece: maca & cama linha 2 #1'); assert.equal(u.searchParams.get('body'), 'maca & cama\nlinha 2 #1');
   assert.ok(!('email' in corpoEmail('k', 'a', 'm', ''))); assert.equal(corpoEmail('k', 'a', 'm', 'x@y.z').replyto, 'x@y.z');
+});
+test('visita: não envia a busca nem o endereço completo de origem', () => {
+  const site = new URL('https://filipegomes.github.io/CATeFISCO/?q=segredo&unidade=Hospital'), par = (ref) => new URL(urlVisita(site, ref, 1440)).searchParams;
+  assert.deepEqual([...par('https://www.google.com/search?q=segredo').keys()], ['p', 't', 'r', 's', 'rnd']); assert.equal(par('').get('p'), '/CATeFISCO/'); assert.equal(par('https://www.google.com/search?q=segredo').get('r'), 'https://www.google.com');
+  for (const ref of ['', 'https://www.google.com/search?q=segredo', site.href]) assert.ok(!/segredo|Hospital/.test(urlVisita(site, ref, 1440)));
+  assert.equal(par(site.href).get('r'), null);
 });
 test('contato: modelo da mensagem', () => {
   assert.match(modeloMensagem('Outro nome para um objeto', 'gelco'), /^Nome que usamos: gelco\nNome no e-Fisco/); assert.match(modeloMensagem('Item que não aparece', 'maca'), /“maca”/); assert.equal(modeloMensagem(''), '');

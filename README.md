@@ -89,6 +89,10 @@ Use o botão "Enviar sugestão ou correção" no site ou [abra uma issue](https:
 
 O formulário do site envia a mensagem para o e-mail do autor pelo [Web3Forms](https://web3forms.com), com a chave pública `CHAVE`, em `site/contato.js`. Se você reaproveitar o projeto, troque a chave pela sua. Com `CHAVE` vazia, o formulário abre uma issue preenchida no GitHub.
 
+## Contagem de visitas
+
+O site conta as visitas no [GoatCounter](https://www.goatcounter.com), sem cookies. O envio é feito por `site/visitas.js`, e não pelo script padrão do serviço, porque aquele inclui o texto da busca, que fica no endereço da página. Se você reaproveitar o projeto, troque `PAINEL` e `SITE` nesse arquivo.
+
 ## Fontes
 
 - CATMAT e CATSER: [dados abertos do Compras.gov.br](https://dadosabertos.compras.gov.br)

@@ -1,6 +1,7 @@
 import { Busca, ItensEfisco, materialPorCodigo, filtrarItens, itemValido, formatarItem } from './busca.js';
 import { iniciarContato } from './contato.js';
 import { iniciarUnidades } from './unidades.js';
+import { contarVisita } from './visitas.js';
 
 const $ = (id) => document.getElementById(id);
 const NIVEIS = ['Baixa', 'Média', 'Alta'];
@@ -255,4 +256,5 @@ async function iniciar() {
   if ($('q').value.trim() && !document.querySelector('details[open]')) await pesquisar(false);
 }
 iniciarContato();
+contarVisita((msg) => { $('aviso').textContent = msg; mostrarAviso(); });
 iniciar();
